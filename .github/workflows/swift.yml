@@ -26,13 +26,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+     
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+          cache-read-only: false
 
       - name: Build APK
-        run: gradle -p android assembleDebug
+        working-directory: android
+        run: |
+          for attempt in 1 2 3; do
+            gradle assembleDebug --no-daemon && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 30
+          done
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
