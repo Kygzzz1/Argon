@@ -1,0 +1,21 @@
+name: Argon
+options:
+  bundleIdPrefix: app.argon
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Argon:
+    type: application
+    platform: iOS
+    sources: [Argon]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.argon.browser
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Argon
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
